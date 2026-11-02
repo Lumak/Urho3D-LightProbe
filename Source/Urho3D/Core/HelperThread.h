@@ -25,6 +25,7 @@
 
 #include "../Core/Thread.h"
 #include "../Core/Mutex.h"
+#include "../Core/Timer.h"
 #include "../Container/RefCounted.h"
 
 namespace Urho3D

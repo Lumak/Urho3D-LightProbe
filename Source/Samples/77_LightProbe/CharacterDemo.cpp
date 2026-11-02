@@ -32,7 +32,7 @@
 #include <Urho3D/Graphics/Renderer.h>
 #include <Urho3D/Graphics/Zone.h>
 #include <Urho3D/Graphics/Technique.h>
-#include <Urho3D/Graphics/Texture2D.h>
+#include <Urho3D/GraphicsAPI/Texture2D.h>
 #include <Urho3D/Graphics/Terrain.h>
 #include <Urho3D/Input/Controls.h>
 #include <Urho3D/Input/Input.h>
@@ -265,8 +265,8 @@ void CharacterDemo::SubscribeToEvents()
 void CharacterDemo::HandleLPStatusEvent(StringHash eventType, VariantMap& eventData)
 {
     using namespace LightProbeStatus;
-    unsigned totalCnt = eventData[P_TOTAL].GetUInt();
-    unsigned completeCnt = eventData[P_COMPLETED].GetUInt();
+    unsigned totalCnt = eventData[P_TOTAL].GetU32();
+    unsigned completeCnt = eventData[P_COMPLETED].GetU32();
 
     if (totalCnt == completeCnt)
     {

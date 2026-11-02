@@ -29,8 +29,8 @@
 #include <Urho3D/Graphics/Material.h>
 #include <Urho3D/Graphics/Model.h>
 #include <Urho3D/Graphics/Geometry.h>
-#include <Urho3D/Graphics/VertexBuffer.h>
-#include <Urho3D/Graphics/IndexBuffer.h>
+#include <Urho3D/GraphicsAPI/VertexBuffer.h>
+#include <Urho3D/GraphicsAPI/IndexBuffer.h>
 #include <Urho3D/IO/FileSystem.h>
 #include <Urho3D/IO/Log.h>
 #include <cstdio>
@@ -42,10 +42,10 @@
 //=============================================================================
 // static vars
 //=============================================================================
-PODVector<LightProbe::GeomData> LightProbe::geomData_;
+Vector<LightProbe::GeomData> LightProbe::geomData_;
 SharedArrayPtr<unsigned short> LightProbe::indexBuff_;
 unsigned LightProbe::numIndeces_ = 0;
-PODVector<LightProbe::SphericalData> LightProbe::sphericalData_;
+Vector<LightProbe::SphericalData> LightProbe::sphericalData_;
 Mutex LightProbe::sphDataLock_;
 
 //=============================================================================
@@ -243,7 +243,7 @@ void LightProbe::SetupUnitBoxGeom(Context *context)
     // populate geom data
     if (vertexData)
     {
-        unsigned elementMask = vbuffer->GetElementMask();
+        VertexElements elementMask = vbuffer->GetElementMask();
         unsigned numVertices = vbuffer->GetVertexCount();
         unsigned vertexSize = vbuffer->GetVertexSize();
 
@@ -254,21 +254,21 @@ void LightProbe::SetupUnitBoxGeom(Context *context)
             unsigned char *dataAlign = (unsigned char *)(vertexData + i * vertexSize);
             GeomData &geom = geomData_[i];
 
-            if (elementMask & MASK_POSITION)
+            if ((elementMask & VertexElements::Position) != VertexElements::None)
             {
                 geom.pos_ = *reinterpret_cast<const Vector3*>(dataAlign);
                 dataAlign += sizeof(Vector3);
             }
-            if (elementMask & MASK_NORMAL)
+            if ((elementMask & VertexElements::Normal) != VertexElements::None)
             {
                 geom.normal_ = *reinterpret_cast<const Vector3*>(dataAlign);
                 dataAlign += sizeof(Vector3);
             }
-            if (elementMask & MASK_COLOR)
+            if ((elementMask & VertexElements::Color) != VertexElements::None)
             {
                 dataAlign += sizeof(unsigned);
             }
-            if (elementMask & MASK_TEXCOORD1)
+            if ((elementMask & VertexElements::TexCoord1) != VertexElements::None)
             {
                 geom.uv_ = *reinterpret_cast<const Vector2*>(dataAlign);
             }
@@ -291,7 +291,7 @@ void LightProbe::SetupUnitBoxGeom(Context *context)
     }
 }
 
-int LightProbe::CalculateSH(const Vector<SharedPtr<Image> > &cubeImages, PODVector<Vector3> &coeffVec)
+int LightProbe::CalculateSH(const Vector<SharedPtr<Image> > &cubeImages, Vector<Vector3> &coeffVec)
 {
     // build sh coeff
     for( unsigned i = 0; i < sphericalData_.Size(); ++i )
@@ -304,7 +304,7 @@ int LightProbe::CalculateSH(const Vector<SharedPtr<Image> > &cubeImages, PODVect
     return (int)sphericalData_.Size();
 }
 
-int LightProbe::SetupSphericalData(const Vector<SharedPtr<Image> > &cubeImages, PODVector<Vector3> &coeffVec)
+int LightProbe::SetupSphericalData(const Vector<SharedPtr<Image> > &cubeImages, Vector<Vector3> &coeffVec)
 {
     MutexLock lock(sphDataLock_);
 
@@ -407,7 +407,7 @@ int LightProbe::SetupSphericalData(const Vector<SharedPtr<Image> > &cubeImages, 
 // **note**
 // we're not multiplying individual updates with domega. instead, it's multiplied at the final stage
 //=============================================================================
-void LightProbe::UpdateCoeffs(const Vector3 &vcol, const Vector3 &v, PODVector<Vector3> &coeffVec)
+void LightProbe::UpdateCoeffs(const Vector3 &vcol, const Vector3 &v, Vector<Vector3> &coeffVec)
 {
     const float c0  = 0.282095f;
     const float c1  = 0.488603f;
