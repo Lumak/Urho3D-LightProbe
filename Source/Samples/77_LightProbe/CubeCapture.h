@@ -22,7 +22,7 @@
 
 #pragma once
 #include <Urho3D/Scene/Component.h>
-#include <Urho3D/Graphics/TextureCube.h>
+#include <Urho3D/GraphicsAPI/TextureCube.h>
 
 namespace Urho3D
 {

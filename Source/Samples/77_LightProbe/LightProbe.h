@@ -53,7 +53,7 @@ public:
     static void RegisterObject(Context* context);
 
     void GenerateSH(const String &basepath, const String &fullpath);
-    PODVector<Vector3>& GetCoeffVec() { return coeffVec_; }
+    Vector<Vector3>& GetCoeffVec() { return coeffVec_; }
 
     void SetDumpShCoeff(bool dump) { dumpShCoeff_ = dump; }
     void DumpSHCoeff();
@@ -78,7 +78,7 @@ protected:
     bool generated_;
 
     // sh coeff
-    PODVector<Vector3> coeffVec_;
+    Vector<Vector3> coeffVec_;
     int numSamples_;
 
     // cube map
@@ -121,17 +121,17 @@ private:
     };
 
     // static vars
-    static PODVector<GeomData> geomData_;
+    static Vector<GeomData> geomData_;
     static SharedArrayPtr<unsigned short> indexBuff_;
     static unsigned numIndeces_;
-    static PODVector<SphericalData> sphericalData_;
+    static Vector<SphericalData> sphericalData_;
     static Mutex sphDataLock_;
 
     // static methods
     static void SetupUnitBoxGeom(Context *context);
-    static int SetupSphericalData(const Vector<SharedPtr<Image> > &cubeImages, PODVector<Vector3> &coeffVec);
-    static int CalculateSH(const Vector<SharedPtr<Image> > &cubeImages, PODVector<Vector3> &coeffVec);
-    static void UpdateCoeffs(const Vector3 &vcol, const Vector3 &v, PODVector<Vector3> &coeffVec);
+    static int SetupSphericalData(const Vector<SharedPtr<Image> > &cubeImages, Vector<Vector3> &coeffVec);
+    static int CalculateSH(const Vector<SharedPtr<Image> > &cubeImages, Vector<Vector3> &coeffVec);
+    static void UpdateCoeffs(const Vector3 &vcol, const Vector3 &v, Vector<Vector3> &coeffVec);
     static CubeMapFace GetCubefaceFromNormal(const Vector3 &normal);
 
     //=============================================================================

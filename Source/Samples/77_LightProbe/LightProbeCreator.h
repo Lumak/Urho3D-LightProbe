@@ -74,9 +74,9 @@ protected:
     int shProbeTextureWidth_;
     float worldPreScaler_;
 
-    PODVector<Node*> buildRequiredNodeList_;
-    PODVector<Node*> origNodeList_;
-    PODVector<Node*> processingNodeList_;
+    Vector<Node*> buildRequiredNodeList_;
+    Vector<Node*> origNodeList_;
+    Vector<Node*> processingNodeList_;
 
     unsigned totalCnt_;
     unsigned numProcessed_;

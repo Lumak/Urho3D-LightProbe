@@ -24,11 +24,11 @@
 #include <Urho3D/Core/CoreEvents.h>
 #include <Urho3D/Graphics/Graphics.h>
 #include <Urho3D/Graphics/Renderer.h>
-#include <Urho3D/Graphics/RenderSurface.h>
+#include <Urho3D/GraphicsAPI/RenderSurface.h>
 #include <Urho3D/Graphics/Viewport.h>
 #include <Urho3D/Graphics/Camera.h>
-#include <Urho3D/Graphics/Texture2D.h>
-#include <Urho3D/Graphics/TextureCube.h>
+#include <Urho3D/GraphicsAPI/Texture2D.h>
+#include <Urho3D/GraphicsAPI/TextureCube.h>
 #include <Urho3D/Scene/Scene.h>
 #include <Urho3D/Scene/SceneEvents.h>
 #include <Urho3D/Resource/XMLFile.h>

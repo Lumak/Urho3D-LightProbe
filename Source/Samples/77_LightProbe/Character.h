@@ -84,7 +84,7 @@ private:
     // light probe
     bool updateLightProbeIndex_;
     float minDistToProbe_;
-    PODVector<Node*> lightProbeNodeList_;
+    Vector<Node*> lightProbeNodeList_;
     int probeIndex_;
     WeakPtr<Material> charMaterial_;
     Timer timerLPUpdateIndex_;

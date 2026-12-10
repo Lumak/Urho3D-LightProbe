@@ -78,7 +78,7 @@ void LightProbeCreator::GenerateLightProbes()
 
 unsigned LightProbeCreator::ParseLightProbesInScene()
 {
-    PODVector<Node*> result;
+    Vector<Node*> result;
     scene_->GetChildrenWithComponent(result, "LightProbe", true);
 
     for ( unsigned i = 0; i < result.Size(); ++i )
@@ -122,7 +122,7 @@ void LightProbeCreator::WriteSHTableImage()
     for ( int i = 0; i < (int)totalCnt_; ++i )
     {
         LightProbe *lightProbe = origNodeList_[i]->GetComponent<LightProbe>();
-        const PODVector<Vector3> &coeffVec = lightProbe->GetCoeffVec();
+        const Vector<Vector3> &coeffVec = lightProbe->GetCoeffVec();
         assert(coeffVec.Size() == 9 && "coeff vector size error!");
 
         // write coeffs - normalized to [0, 1]
